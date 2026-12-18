@@ -2,13 +2,13 @@
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14243a"><title>Portfolio Pro</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
 <style>
 :root{--bg:#f3f6fa;--c:#fff;--ink:#172538;--mu:#718096;--ln:#e4eaf1;--nav:#14243a;--bl:#2864dc;--gr:#13865b;--rd:#c34343;--am:#a96b12}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Tahoma,Arial,sans-serif;padding-bottom:70px}
-header{background:var(--nav);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}header h1{font-size:18px;margin:0}header small{color:#c6d3e2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Tahoma,Arial,sans-serif;padding-bottom:100px}
+header{background:linear-gradient(135deg,#14243a,#2a4b7c);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}header h1{font-size:18px;margin:0}header small{color:#c6d3e2}
 .w{max-width:1100px;margin:auto;padding:12px}
-nav{position:fixed;bottom:0;right:0;left:0;background:var(--nav);display:flex;z-index:9;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border-radius:0;padding:13px 2px;color:#9fb3cc;font-size:12px}nav button.on{color:#fff;box-shadow:inset 0 3px #5b8def}
+nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));right:10px;left:10px;max-width:520px;margin:auto;background:#14243af2;backdrop-filter:blur(8px);display:flex;gap:2px;z-index:9;padding:6px;border-radius:22px;box-shadow:0 6px 24px #0004}
+nav button{flex:1;background:none;border-radius:16px;padding:8px 2px 6px;color:#9fb3cc;font-size:11px}nav button.on{color:#fff;background:#2f5fc4}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 3px}
 button{border:0;border-radius:9px;padding:9px 12px;background:var(--bl);color:#fff;font:inherit;cursor:pointer}button.s{background:#e8eef7;color:#23364f}button.d{background:#fae8e8;color:#a52e2e}button.x{padding:5px 8px;font-size:12px}
-.pg{display:none}.pg.on{display:block}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cd{background:var(--c);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:10px;min-width:0}
+.pg{display:none}.pg.on{display:block}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cd{background:var(--c);border:1px solid var(--ln);box-shadow:0 2px 10px #1a2b4a0d;border-radius:16px;padding:14px;margin-bottom:10px;min-width:0}
 .k small,.mu,.hint{color:var(--mu)}.k strong{display:block;font-size:19px;margin:6px 0 2px;direction:ltr;text-align:right}.hint{font-size:12px;line-height:1.9}
 h2{font-size:16px;margin:4px 0 10px}h3{font-size:14px;margin:0 0 10px}.r{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .f{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}label{display:block;color:var(--mu);font-size:12px;margin-bottom:4px}
@@ -18,14 +18,16 @@ input,select,textarea{width:100%;padding:9px;border:1px solid var(--ln);border-r
 .hide{display:none!important}.tag{font-size:11px;background:#edf2fa;color:#3b536f;border-radius:20px;padding:3px 8px}
 body.hd .k strong,body.hd td,body.hd .bt{filter:blur(7px)}
 dialog{border:0;border-radius:14px;width:min(640px,94vw);padding:16px}dialog::backdrop{background:#0008}
-#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#172538;color:#fff;padding:10px 15px;border-radius:10px;display:none;z-index:20;max-width:90vw}
+#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#172538;color:#fff;padding:10px 15px;border-radius:10px;display:none;z-index:20;max-width:90vw}
 @media(max-width:750px){.g{grid-template-columns:repeat(2,1fr)}.f{grid-template-columns:repeat(2,1fr)}.w{padding:9px}}@media(max-width:420px){.f{grid-template-columns:1fr}}
 </style></head><body>
-<header><div><h1>Portfolio Pro</h1><small>نسخه ۳ · تومان</small></div><div class="r"><small id="ss"></small><button class="s x" onclick="document.body.classList.toggle('hd');S.hide=+document.body.classList.contains('hd');save()">👁 مخفی</button></div></header>
+<header><div><h1>Portfolio Pro</h1><small>نسخه ۴ · تومان</small></div><div class="r"><small id="ss"></small><button class="s x" onclick="autoP(0)">⟳ قیمت</button><button class="s x" onclick="document.body.classList.toggle('hd');S.hide=+document.body.classList.contains('hd');save()">👁 مخفی</button></div></header>
 <div class="w">
 <section id="dashboard" class="pg on">
 <div class="g" id="kp"></div>
-<div class="cd"><div class="r"><h3>ترکیب گروه‌ها (خط نارنجی = هدف)</h3><button class="s x" onclick="snap()">ثبت وضعیت</button></div><div id="al"></div><div id="sp"></div></div>
+<div class="cd"><h3>ترکیب سبد</h3><div id="dn" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"></div></div>
+<div class="cd"><div class="r"><h3>روند ارزش پورتفو</h3><span id="ch" class="hint"></span></div><div id="sp"></div><div class="hint">ارزش کل در هر ثبت (شامل اثر واریز/برداشت). ثبت خودکار روزانه با باز کردن برنامه انجام می‌شود.</div></div>
+<div class="cd"><div class="r"><h3>ترکیب گروه‌ها (خط نارنجی = هدف)</h3><button class="s x" onclick="snap()">ثبت وضعیت</button></div><div id="al"></div></div>
 <div class="cd"><h3>عملکرد</h3><div id="pfm" class="g"></div><div id="rol" class="hint"></div></div>
 <div class="cd"><h3>هشدارها</h3><div id="wr" class="hint"></div></div>
 </section>
@@ -33,7 +35,7 @@ dialog{border:0;border-radius:14px;width:min(640px,94vw);padding:16px}dialog::ba
 <div class="r"><h2>دارایی‌ها</h2><div class="a" style="margin:0"><input id="q" placeholder="جستجو..." oninput="rA()" style="width:140px"><button onclick="ea()">+ دارایی</button></div></div>
 <details class="cd"><summary>به‌روزرسانی قیمت‌ها</summary>
 <p class="hint">هر خط: «نماد قیمت» مثلاً <b>عیار 12500</b> (نماد یا نام دارایی؛ ارقام فارسی و جداکننده هم قبول است).</p><textarea id="pt" rows="4" placeholder="عیار 12500&#10;کهربا 8900"></textarea>
-<div class="a"><button onclick="pasteP()">اعمال قیمت‌های واردشده</button><button class="s" onclick="urlP()">دریافت از آدرس تنظیم‌شده</button></div><div id="pm" class="hint"></div></details>
+<div class="a"><button onclick="pasteP()">اعمال قیمت‌های واردشده</button><button class="s" onclick="urlP()">دریافت خودکار (prices.json)</button></div><div id="pm" class="hint"></div></details>
 <div class="cd tw"><table><thead><tr><th>دارایی</th><th>گروه</th><th>موجودی</th><th>میانگین خرید</th><th>قیمت</th><th>ارزش</th><th>وزن / هدف</th><th>سود</th><th></th></tr></thead><tbody id="ar"></tbody></table></div>
 </section>
 <section id="trades" class="pg">
@@ -63,7 +65,7 @@ dialog{border:0;border-radius:14px;width:min(640px,94vw);padding:16px}dialog::ba
 <div class="cd"><h3>گروه‌ها، وزن هدف و پروفایل کارمزد</h3><div id="cs"></div><div class="a"><input id="cn" placeholder="نام گروه جدید" style="width:180px"><button class="s" onclick="addC()">+ گروه</button></div></div>
 <div class="cd"><h3>پروفایل‌های کارمزد (٪ از ارزش معامله)</h3><div class="tw"><table style="min-width:520px"><thead><tr><th>نام</th><th>خرید ٪</th><th>فروش ٪</th><th>حداقل</th><th>ثابت</th><th></th></tr></thead><tbody id="fs"></tbody></table></div><button class="s x" onclick="addF()">+ پروفایل</button><p class="hint">مقادیر اولیه نمونه‌ی ۱۴۰۵ هستند (سهام: خرید ۰٫۳۷۱۲٪، فروش ۰٫۸۸٪ با مالیات؛ ETF سهامی ≈۰٫۲۳۵٪ هر سمت؛ صندوق طلا ۰٫۱۲٪؛ درآمد ثابت ۰٫۰۳۷۵٪). حتماً با کارگزار خودت تطبیق بده.</p></div>
 <div class="cd"><h3>حساب نقدینگی و منبع قیمت</h3><div class="f"><div><label>دارایی نقدی (خرید/فروش از آن کم/زیاد شود)</label><select id="sc" onchange="S.cashId=this.value;save();go()"></select></div><div style="grid-column:span 2"><label>آدرس JSON قیمت‌ها (اختیاری)</label><input id="su" dir="ltr" placeholder="https://.../prices.json" onchange="S.url=this.value.trim();save()"></div></div>
-<p class="hint">فرمت: <code dir="ltr">{"عیار":12500}</code> یا <code dir="ltr">[{"symbol":"عیار","price":12500}]</code>. مرورگر معمولاً به tsetmc دسترسی مستقیم ندارد (CORS)؛ بهتر است ربات خودت خروجی JSON را روی GitHub یا سرور بگذارد.</p></div>
+<p class="hint">پیش‌فرض: فایل <code>prices.json</code> کنار برنامه هر بار باز کردن خوانده می‌شود. فرمت: <code dir="ltr">{"عیار":12500}</code> یا <code dir="ltr">[{"symbol":"عیار","price":12500}]</code>. مرورگر معمولاً به tsetmc دسترسی مستقیم ندارد (CORS)؛ بهتر است ربات خودت خروجی JSON را روی GitHub یا سرور بگذارد.</p></div>
 <div class="cd"><h3>پشتیبان‌گیری</h3><div class="a"><button onclick="exp()">دانلود JSON</button><input type="file" id="imf" accept=".json" style="width:auto"><button class="s" onclick="imp()">بازیابی</button><button class="d" onclick="clr()">حذف همه</button></div><p class="hint">فایل پشتیبان نسخه ۱ هم پذیرفته می‌شود.</p></div>
 </section></div>
 <dialog id="ad"><form id="af"><h3 id="at">دارایی</h3><input type="hidden" id="aI"><div class="f">
@@ -74,7 +76,7 @@ dialog{border:0;border-radius:14px;width:min(640px,94vw);padding:16px}dialog::ba
 <div><label>پروفایل کارمزد (خالی = پروفایل گروه)</label><select id="aF"></select></div><div><label>نوع سبد</label><select id="aR"><option value="S">استراتژیک</option><option value="T">معاملاتی</option></select></div><div><label>سقف وزن دارایی (٪ کل سبد، اختیاری)</label><input id="aCp" inputmode="decimal"></div><div style="grid-column:1/-1"><label>یادداشت</label><input id="aO"></div></div>
 <p class="hint">موجودی فعلی = اولیه + معاملات ثبت‌شده. سهم هدف‌ها در هر گروه خودکار نرمال می‌شود.</p>
 <div class="a"><button>ذخیره</button><button type="button" class="s" onclick="ad.close()">بستن</button></div></form></dialog>
-<nav><button class="on" data-p="dashboard">داشبورد</button><button data-p="assets">دارایی‌ها</button><button data-p="trades">معاملات</button><button data-p="rebalance">تعادل</button><button data-p="settings">تنظیمات</button></nav>
+<nav><button class="on" data-p="dashboard"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>داشبورد</button><button data-p="assets"><svg viewBox="0 0 24 24"><path d="M12 3v9h9a9 9 0 1 1-9-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>دارایی‌ها</button><button data-p="trades"><svg viewBox="0 0 24 24"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg>معاملات</button><button data-p="rebalance"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg>تعادل</button><button data-p="settings"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>تنظیمات</button></nav>
 <div id="toast"></div>
 <script>
 const DB='portfolio_pro_v1',ST='state',$=id=>document.getElementById(id);
@@ -97,7 +99,7 @@ n.cats=(d.categories||[]).map(c=>({id:c.id,name:c.name,target:N(c.target),fee:(C
 n.assets=(d.assets||[]).map(a=>({id:a.id,name:a.name,symbol:a.symbol||'',cat:a.category,kind:a.kind||'unit',oq:N(a.qty),oa:a.kind=='cash'?1:N(a.avg),price:N(a.price),target:N(a.target),note:a.note||'',fee:'',pt:0}));
 n.trades=(d.trades||[]).map(t=>({...t,type:m[t.type]||t.type,legacy:1,ts:0}));n.snaps=d.snapshots||[];return n}
 const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(ST);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
-async function load(){try{const db=await idb(),r=db.transaction(ST).objectStore(ST).get('main');r.onsuccess=()=>{if(r.result)S=mig(r.result);go()};r.onerror=go;navigator.storage?.persist?.()}catch(e){toast('ذخیره‌سازی در دسترس نیست');go()}}
+async function load(){try{const db=await idb(),r=db.transaction(ST).objectStore(ST).get('main');r.onsuccess=()=>{if(r.result)S=mig(r.result);go();boot()};r.onerror=go;navigator.storage?.persist?.()}catch(e){toast('ذخیره‌سازی در دسترس نیست');go()}}
 async function save(){try{const db=await idb(),tx=db.transaction(ST,'readwrite');tx.objectStore(ST).put(S,'main');tx.oncomplete=()=>$('ss').textContent='ذخیره شد '+new Date().toLocaleTimeString('fa-IR')}catch(e){toast('خطا در ذخیره')}}
 function toast(s){const t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2800)}
 const cat=id=>S.cats.find(c=>c.id==id),ast=id=>S.assets.find(a=>a.id==id);
@@ -112,6 +114,13 @@ const rows=S.assets.map(a=>{const p=P[a.id],v=a.kind=='cash'?p.q:p.q*N(a.price);
 return{rows,tv:sum(r=>r.v),cost:sum(r=>r.p.c),un:sum(r=>r.u),re:sum(r=>r.p.r),inc:sum(r=>r.p.i),tf,cash:sum(r=>r.a.kind=='cash'?r.v:0),bad:rows.filter(r=>r.p.q<-1e-9),gl}}
 function eff(a){const c=cat(a.cat);if(!c)return 0;const l=S.assets.filter(x=>x.cat==a.cat),s=l.reduce((t,x)=>t+N(x.target),0);return N(c.target)*(s?N(a.target)/s:1/l.length)}
 const cls=v=>v>0?'p':v<0?'n':'';
+const PAL=['#2864dc','#13865b','#e0a21b','#c34343','#7a4fd6','#0e9fb5','#d6578a','#6b7a90'];
+function charts(c){const it=S.cats.map((g,i)=>({l:g.name,v:c.rows.filter(r=>r.a.cat==g.id).reduce((s,r)=>s+r.v,0),c:PAL[i%8]})).filter(x=>x.v>0),T=it.reduce((s,x)=>s+x.v,0);let o=0;
+$('dn').innerHTML=T?`<svg viewBox="0 0 36 36" style="width:150px;height:150px;transform:rotate(-90deg)"><circle cx="18" cy="18" r="15.9155" fill="none" stroke="#edf1f6" stroke-width="5"/>${it.map(x=>{const p=x.v/T*100,s=`<circle cx="18" cy="18" r="15.9155" fill="none" stroke="${x.c}" stroke-width="5" stroke-dasharray="${p.toFixed(2)} ${(100-p).toFixed(2)}" stroke-dashoffset="${(-o).toFixed(2)}"/>`;o+=p;return s}).join('')}</svg><div style="flex:1;min-width:150px">${it.map(x=>`<div class="r" style="padding:4px 0"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${x.c};margin-left:6px"></i>${esc(x.l)}</span><b class="bt">${pct(x.v/T*100)}</b></div>`).join('')}</div>`:'<div class="hint">دارایی ثبت نشده.</div>';
+const sn=S.snaps.slice(-40);if(sn.length<2){$('sp').innerHTML='<div class="hint">بعد از دو ثبت، نمودار ظاهر می‌شود. می‌توانی با «ثبت وضعیت» هم دستی ثبت کنی.</div>';$('ch').innerHTML='';return}
+const t=sn.map(s=>N(s.total)),mn=Math.min(...t),mx=Math.max(...t),W=320,H=130,X=i=>i/(t.length-1)*(W-10)+5,Y=v=>mx==mn?H/2:H-12-(v-mn)/(mx-mn)*(H-30),pts=t.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' '),up=t[t.length-1]>=t[0],col=up?'#13865b':'#c34343',dl=s=>(s.date||'').split('،')[0];
+$('sp').innerHTML=`<svg viewBox="0 0 ${W} ${H+14}" style="width:100%;height:auto;direction:ltr"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".25"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon points="${X(0)},${H} ${pts} ${X(t.length-1)},${H}" fill="url(#gf)"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(t.length-1)}" cy="${Y(t[t.length-1])}" r="3.5" fill="${col}"/><text x="5" y="${H+11}" font-size="9" fill="#718096">${esc(dl(sn[0]))}</text><text x="${W-5}" y="${H+11}" font-size="9" fill="#718096" text-anchor="end">${esc(dl(sn[sn.length-1]))}</text><text x="5" y="10" font-size="9" fill="#718096">${fmt(mx)}</text><text x="5" y="${H-3}" font-size="9" fill="#718096">${fmt(mn)}</text></svg>`;
+const g=(t[t.length-1]-t[0])/(t[0]||1)*100;$('ch').innerHTML=`<span class="${up?'p':'n'}">${up?'+':''}${pct(g)}</span>`}
 const has=v=>v!==''&&v!=null,COL={g:'#13865b',y:'#e0a21b',r:'#c34343'};
 function gw(c,id){return c.tv?c.rows.filter(r=>r.a.cat==id).reduce((s,r)=>s+r.v,0)/c.tv*100:0}
 function st(g,p){if(has(g.max)&&p>N(g.max)||has(g.min)&&p<N(g.min))return'r';if(Math.abs(p-N(g.target))>2||has(g.max)&&p>N(g.max)-1||has(g.min)&&p<N(g.min)+1)return'y';return'g'}
@@ -128,7 +137,7 @@ function opts(){const o=S.assets.map(a=>`<option value="${a.id}">${esc(a.name)}<
 function rD(){const c=calc(),W=v=>c.tv?v/c.tv*100:0;
 $('kp').innerHTML=[['ارزش روز کل',fmt(c.tv),'تومان',''],['بهای تمام‌شده',fmt(c.cost),'تومان',''],['سود/زیان تحقق‌نیافته',(c.un>=0?'+':'')+fmt(c.un),pct(c.cost?c.un/c.cost*100:0),cls(c.un)],['سود/زیان تحقق‌یافته',(c.re>=0?'+':'')+fmt(c.re),'فروش‌ها پس از کارمزد',cls(c.re)],['سود نقدی دریافتی',fmt(c.inc),'تومان',''],['کل کارمزد پرداختی',fmt(c.tf),'تومان','wn'],['نقدینگی',fmt(c.cash),'تومان',''],['جمع سود کل',(c.un+c.re+c.inc>=0?'+':'')+fmt(c.un+c.re+c.inc),'تحقق‌یافته+نیافته+نقدی',cls(c.un+c.re+c.inc)]].map(k=>`<div class="cd k"><small>${k[0]}</small><strong class="${k[3]}">${k[1]}</strong><small>${k[2]}</small></div>`).join('');
 $('al').innerHTML=S.cats.map(g=>{const v=c.rows.filter(r=>r.a.cat==g.id).reduce((s,r)=>s+r.v,0),p=W(v);return`<div style="margin:12px 0"><div class="r"><span>${esc(g.name)}<small class="mu">${has(g.min)||has(g.max)?' ('+(has(g.min)?pct(g.min):'۰٪')+' تا '+(has(g.max)?pct(g.max):'۱۰۰٪')+')':''}</small></span><b class="bt">${pct(p)} · ${fmt(v)}</b></div><div class="bar"><span style="width:${Math.min(100,p)}%;background:${COL[st(g,p)]}"></span><i style="right:${Math.min(99,N(g.target))}%"></i></div></div>`}).join('')||'<div class="hint">گروهی نیست.</div>';
-const sn=S.snaps.slice(-30);$('sp').innerHTML=sn.length>1?(()=>{const t=sn.map(s=>s.total),mn=Math.min(...t),mx=Math.max(...t)||1,pts=t.map((v,i)=>(i/(t.length-1)*300).toFixed(1)+','+(58-(mx==mn?29:(v-mn)/(mx-mn)*54)).toFixed(1)).join(' ');return`<div class="hint">روند ارزش کل (${t.length} ثبت اخیر)</div><svg viewBox="0 0 300 60" style="width:100%;height:70px"><polyline points="${pts}" fill="none" stroke="#2864dc" stroke-width="2"/></svg>`})():'<div class="hint">با «ثبت وضعیت» روند ارزش کل رسم می‌شود.</div>';
+charts(c);
 const pm=perf(c);$('pfm').innerHTML=pm.map(k=>`<div class="cd k"><small>${k[0]}</small><strong>${k[1]}</strong></div>`).join('');$('rol').innerHTML=roles(c);
 const w=[];S.cats.forEach(g=>{const v=c.rows.filter(r=>r.a.cat==g.id).reduce((s,r)=>s+r.v,0),d=W(v)-N(g.target);if(Math.abs(d)>2)w.push(`${g.name}: ${d>0?'بالاتر':'پایین‌تر'} از هدف (${pct(Math.abs(d))})`)});
 const ts=S.cats.reduce((s,g)=>s+N(g.target),0);if(Math.abs(ts-100)>.01)w.push('مجموع وزن هدف گروه‌ها '+pct(ts)+' است (باید ۱۰۰٪ باشد)');
@@ -138,9 +147,11 @@ function rA(){const c=calc(),k=norm($('q').value||'');$('ar').innerHTML=c.rows.f
 function ea(id){const a=id?ast(id):{id:'',name:'',symbol:'',cat:(S.cats[0]||{}).id,kind:'unit',oq:0,oa:0,price:0,target:0,fee:'',note:'',role:'S',cap:''};$('at').textContent=id?'ویرایش دارایی':'دارایی جدید';$('aI').value=a.id;$('aN').value=a.name;$('aS').value=a.symbol;$('aC').value=a.cat;$('aK').value=a.kind;$('aQ').value=a.oq;$('aA').value=a.oa;$('aP').value=a.price;$('aT').value=a.target;$('aF').value=a.fee||'';$('aO').value=a.note||'';$('aR').value=a.role||'S';$('aCp').value=has(a.cap)?a.cap:'';$('ad').showModal()}
 $('af').onsubmit=e=>{e.preventDefault();const id=$('aI').value||uid(),k=$('aK').value,o={id,name:$('aN').value.trim(),symbol:$('aS').value.trim(),cat:$('aC').value,kind:k,oq:N($('aQ').value),oa:k=='cash'?1:N($('aA').value),price:k=='cash'?1:N($('aP').value),target:N($('aT').value),fee:$('aF').value,note:$('aO').value,role:$('aR').value,cap:$('aCp').value.trim()===''?'':N($('aCp').value)},old=ast(id);if(old){if(N(old.price)!=o.price)o.pt=Date.now();else o.pt=old.pt;Object.assign(old,o)}else{o.pt=o.price?Date.now():0;S.assets.push(o)}$('ad').close();save();go();toast('ذخیره شد')};
 function da(id){if(!confirm('دارایی و معاملات مرتبط با آن حذف شود؟'))return;S.assets=S.assets.filter(a=>a.id!=id);S.trades=S.trades.filter(t=>t.asset!=id);if(S.cashId==id)S.cashId='';save();go()}
-function applyP(L){let ok=0,miss=[];L.forEach(([l,p])=>{const a=S.assets.find(x=>norm(x.symbol)==norm(l)||norm(x.name)==norm(l));if(a&&p>0){a.price=p;a.pt=Date.now();ok++}else miss.push(l)});save();go();$('pm').textContent=`${P(ok)} قیمت به‌روز شد.`+(miss.length?' نامطابق: '+miss.join('، '):'');if(ok&&confirm('وضعیت پورتفو هم ثبت شود؟'))snap()}
-function pasteP(){applyP($('pt').value.split('\n').map(l=>{const m=D(l.trim().replace(/\s+(?=[\d۰-۹٠-٩])/,'|')).split('|');return m.length>1?[m[0],N(m[m.length-1])]:null}).filter(Boolean).map(([l,p])=>[l,p]))}
-async function urlP(){if(!S.url)return toast('ابتدا آدرس را در تنظیمات بگذار');try{const j=await(await fetch(S.url,{cache:'no-store'})).json(),L=Array.isArray(j)?j.map(x=>[x.symbol||x.name||x.s,N(x.price??x.last??x.close??x.p)]):Object.entries(j).map(([k,v])=>[k,N(typeof v=='object'?v.price??v.last??v.close:v)]);applyP(L)}catch(e){toast('دریافت ناموفق (آدرس/CORS)')}}
+function applyP(L,q,up){let ok=0,miss=[];L.forEach(([l,p])=>{const a=S.assets.find(x=>norm(x.symbol)==norm(l)||norm(x.name)==norm(l));if(a&&p>0){a.price=p;a.pt=Date.now();ok++}else miss.push(l)});save();go();$('pm').textContent=`${P(ok)} قیمت به‌روز شد`+(up?' · '+up:'')+'.'+(miss.length&&!q?' نامطابق: '+miss.join('، '):'');if(!q&&ok&&confirm('وضعیت پورتفو هم ثبت شود؟'))snap()}
+function pasteP(){applyP($('pt').value.split('\n').map(l=>{const m=D(l.trim().replace(/\s+(?=[\d۰-۹٠-٩])/,'|')).split('|');return m.length>1?[m[0],N(m[m.length-1])]:null}).filter(Boolean))}
+async function autoP(q){for(const x of['prices.json'].concat(S.url?[S.url]:[])){try{const r=await fetch(x+(x.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)continue;let j=await r.json();const up=j.updated||'';if(j.prices)j=j.prices;applyP(Array.isArray(j)?j.map(x=>[x.symbol||x.name||x.s,N(x.price??x.last??x.close??x.p)]):Object.entries(j).filter(([k])=>k!='updated').map(([k,v])=>[k,N(typeof v=='object'?v.price??v.last??v.close:v)]),q,up);return 1}catch(e){}}if(!q)toast('قیمتی دریافت نشد؛ فایل prices.json یا آدرس را بررسی کن');return 0}
+async function urlP(){await autoP(0)}
+async function boot(){await autoP(1);const l=S.snaps[S.snaps.length-1];if(S.assets.length&&(!l||Date.now()-N(l.ts)>20*36e5))snap(1)}
 function tUI(){const t=$('tT').value,tr=t=='buy'||t=='sell';document.querySelectorAll('.gt').forEach(x=>x.classList.toggle('hide',!tr));document.querySelectorAll('.go').forEach(x=>x.classList.toggle('hide',tr));$('gA').classList.toggle('hide',t=='dep'||t=='wd');$('gC').classList.toggle('hide',!S.cashId);tP()}
 function tPick(){const a=ast($('tA').value);if(a&&!N($('tP').value)&&a.price)$('tP').value=a.price;tP()}
 function tP(){const t=$('tT').value,a=ast($('tA').value),g=N($('tQ').value)*N($('tP').value),m=$('tM').value;$('tFL').textContent=m=='pct'?'کارمزد (٪)':'کارمزد (تومان)';if(t!='buy'&&t!='sell')return $('tV').textContent='';const f=feeCalc(t,g,a,m,$('tF').value);$('tV').innerHTML=`ارزش معامله: <b>${fmt(g)}</b> · کارمزد${m=='auto'?' خودکار':''}: <b>${fmt(f)}</b> · مبلغ نهایی ${t=='buy'?'پرداختی':'دریافتی'}: <b>${fmt(t=='buy'?g+f:g-f)}</b>`}
@@ -166,7 +177,7 @@ function addC(){const n=$('cn').value.trim();if(!n)return;S.cats.push({id:uid(),
 function dc(id){if(S.assets.some(a=>a.cat==id))return toast('ابتدا دارایی‌های گروه را منتقل کن');S.cats=S.cats.filter(c=>c.id!=id);save();go()}
 function addF(){S.fees.push({id:uid(),name:'پروفایل جدید',b:0,s:0,min:0,fix:0});save();go()}
 function df(id){if(S.cats.some(c=>c.fee==id)||S.assets.some(a=>a.fee==id))return toast('این پروفایل در حال استفاده است');S.fees=S.fees.filter(f=>f.id!=id);save();go()}
-function snap(){const c=calc();S.snaps.push({id:uid(),ts:Date.now(),date:new Date().toLocaleString('fa-IR'),total:c.tv,count:S.assets.length});save();rD();toast('وضعیت ثبت شد')}
+function snap(q){const c=calc();S.snaps.push({id:uid(),ts:Date.now(),date:new Date().toLocaleString('fa-IR'),total:c.tv,count:S.assets.length});save();rD();if(!q)toast('وضعیت ثبت شد')}
 function exp(){dl(JSON.stringify({...S,exportedAt:new Date().toISOString()},null,1),'portfolio-pro-backup-'+isoNow()+'.json','application/json')}
 function imp(){const f=$('imf').files[0];if(!f)return toast('فایل را انتخاب کن');const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.assets))throw 0;if(!confirm('اطلاعات فعلی با فایل جایگزین شود؟'))return;S=mig(d);save();go();toast('بازیابی شد')}catch(e){toast('فایل معتبر نیست')}};r.readAsText(f)}
 function clr(){if(!confirm('همه اطلاعات برای همیشه حذف شود؟ ابتدا پشتیبان بگیر.'))return;S=fresh();save();go()}
