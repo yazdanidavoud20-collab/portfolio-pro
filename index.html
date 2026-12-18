@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14243a"><title>Portfolio Pro</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#172538;--muted:#718096;--line:#e4eaf1;--nav:#14243a;--blue:#2864dc;--green:#13865b;--red:#c34343;--amber:#a96b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;font-size:14px}
+header{background:var(--nav);color:white;padding:18px max(16px,calc((100vw - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0}header small{color:#c6d3e2}.wrap{max-width:1100px;margin:auto;padding:16px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px 0 14px;position:sticky;top:0;background:var(--bg);z-index:5}
+button,.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--blue);color:white;font:inherit;cursor:pointer}
+button.secondary{background:#e8eef7;color:#23364f}button.danger{background:#fae8e8;color:#a52e2e}button.active{background:var(--nav);color:white}
+nav button{white-space:nowrap}.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;min-width:0}
+.kpi small,.muted{color:var(--muted)}.kpi strong{display:block;font-size:22px;margin-top:8px;direction:ltr;text-align:right}
+h2{font-size:17px;margin:4px 0 14px}h3{font-size:14px;margin:0 0 12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+form .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid #c9d9ff;border-color:var(--blue)}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--muted);font-weight:normal}
+.tablewrap{overflow:auto}.positive{color:var(--green)}.negative{color:var(--red)}.warn{color:var(--amber)}
+.bar{height:9px;background:#edf1f6;border-radius:10px;overflow:hidden;min-width:70px}.bar span{display:block;height:100%;background:#3975df}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf2fa;color:#3b536f;font-size:11px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+.hidden{display:none!important}.hint{font-size:12px;color:var(--muted);line-height:1.8}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#172538;color:white;padding:11px 16px;border-radius:10px;display:none;z-index:20;max-width:90vw}
+canvas{max-width:100%}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}form .fields{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.wrap{padding:10px}.kpi strong{font-size:18px}}
+@media(max-width:420px){form .fields{grid-template-columns:1fr}.grid{gap:8px}.card{padding:12px}}
+</style></head>
+<body>
+<header><div><h1>Portfolio Pro</h1><small>مدیریت هوشمند پورتفوی شخصی · نسخه ۱</small></div><div id="saveState">ذخیره‌سازی محلی فعال</div></header>
+<div class="wrap">
+<nav>
+<button class="active" data-page="dashboard">داشبورد</button><button data-page="assets">دارایی‌ها</button><button data-page="targets">وزن هدف</button><button data-page="trades">معاملات</button><button data-page="history">تاریخچه</button><button data-page="backup">پشتیبان‌گیری</button><button data-page="settings">تنظیمات</button>
+</nav>
+<section id="dashboard" class="page active">
+<h2>نمای کلی پورتفو</h2>
+<div class="grid">
+<div class="card kpi"><small>ارزش روز کل دارایی‌ها</small><strong id="totalValue">۰</strong><small>تومان</small></div>
+<div class="card kpi"><small>بهای تمام‌شده موجودی</small><strong id="totalCost">۰</strong><small>تومان</small></div>
+<div class="card kpi"><small>سود / زیان تحقق‌نیافته</small><strong id="unrealized">۰</strong><small id="unrealizedPct">۰٪</small></div>
+<div class="card kpi"><small>نقدینگی ثبت‌شده</small><strong id="cashValue">۰</strong><small>تومان</small></div>
+</div>
+<div class="split">
+<div class="card"><h3>ترکیب گروه‌های دارایی</h3><div id="allocation"></div></div>
+<div class="card"><h3>هشدارهای تخصیص</h3><div id="alerts" class="hint">هنوز داده‌ای ثبت نشده است.</div></div>
+</div>
+<div class="card"><div class="row"><h3>آخرین وضعیت ثبت‌شده</h3><button class="secondary" onclick="takeSnapshot()">ثبت وضعیت اکنون</button></div><div id="lastSnapshot" class="hint">بدون سابقه</div></div>
+</section>
+<section id="assets" class="page">
+<div class="row"><h2>مدیریت دارایی‌ها</h2><button onclick="newAsset()">+ افزودن دارایی</button></div>
+<div class="card">
+<form id="assetForm"><h3 id="assetFormTitle">ثبت دارایی جدید</h3><input type="hidden" id="assetId">
+<div class="fields">
+<div><label>نام دارایی</label><input id="aName" required placeholder="مثلاً عیار"></div>
+<div><label>نماد (اختیاری)</label><input id="aSymbol" placeholder="عیار"></div>
+<div><label>گروه</label><select id="aCategory"></select></div>
+<div><label>تعداد / واحد</label><input id="aQty" type="number" min="0" step="any" value="0" required></div>
+<div><label>میانگین بهای خرید (تومان)</label><input id="aAvg" type="number" min="0" step="any" value="0"></div>
+<div><label>قیمت روز (تومان)</label><input id="aPrice" type="number" min="0" step="any" value="0"></div>
+<div><label>وزن هدف (درصد)</label><input id="aTarget" type="number" min="0" max="100" step="0.01" value="0"></div>
+<div><label>نوع محاسبه</label><select id="aKind"><option value="unit">تعداد × قیمت</option><option value="cash">مبلغ مستقیم (نقد/حامی)</option></select></div>
+<div><label>یادداشت</label><input id="aNote" placeholder="اختیاری"></div>
+</div><div class="actions"><button type="submit">ذخیره دارایی</button><button type="button" class="secondary" onclick="resetAssetForm()">پاک‌کردن فرم</button></div></form>
+<p class="hint">برای دارایی نقدی، نوع «مبلغ مستقیم» را انتخاب کن و تعداد را برابر مبلغ موجودی و قیمت را ۱ قرار بده. وزن هدف هر دارایی زیرمجموعه، در صورت استفاده از وزن هدف گروه، باید درون همان گروه تعریف شود.</p>
+</div>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>دارایی</th><th>گروه</th><th>تعداد</th><th>قیمت روز</th><th>ارزش روز</th><th>وزن فعلی</th><th>هدف</th><th>عملیات</th></tr></thead><tbody id="assetRows"></tbody></table></div></div>
+</section>
+<section id="targets" class="page">
+<h2>مدیریت وزن هدف سلسله‌مراتبی</h2>
+<div class="card"><h3>وزن هدف گروه‌ها</h3><div id="categoryTargets"></div><p class="hint">مجموع هدف گروه‌ها بهتر است ۱۰۰٪ باشد. وزن هدف دارایی‌ها در داخل هر گروه، سهم داخلی آن گروه است؛ مجموع آن‌ها در هر گروه بهتر است ۱۰۰٪ شود.</p></div>
+<div class="card"><h3>انحراف دارایی‌ها</h3><div class="tablewrap"><table><thead><tr><th>دارایی</th><th>گروه</th><th>وزن فعلی کل</th><th>هدف کل</th><th>اختلاف</th><th>مبلغ اختلاف</th></tr></thead><tbody id="targetRows"></tbody></table></div></div>
+</section>
+<section id="trades" class="page">
+<h2>ثبت معاملات و گردش نقد</h2>
+<div class="card"><form id="tradeForm"><div class="fields">
+<div><label>نوع رویداد</label><select id="tType"><option value="buy">خرید</option><option value="sell">فروش</option><option value="deposit">واریز سرمایه</option><option value="withdraw">برداشت سرمایه</option><option value="fee">هزینه / کارمزد مستقل</option></select></div>
+<div><label>دارایی</label><select id="tAsset"></select></div>
+<div><label>تاریخ</label><input id="tDate" type="date" required></div>
+<div><label>تعداد</label><input id="tQty" type="number" min="0" step="any" value="0"></div>
+<div><label>قیمت واحد (تومان)</label><input id="tPrice" type="number" min="0" step="any" value="0"></div>
+<div><label>کارمزد (تومان)</label><input id="tFee" type="number" min="0" step="any" value="0"></div>
+<div><label>مبلغ واریز/برداشت (تومان)</label><input id="tAmount" type="number" min="0" step="any" value="0"></div>
+<div><label>توضیحات</label><input id="tNote"></div>
+</div><div class="actions"><button>ثبت رویداد</button></div></form><p class="hint">خرید و فروش بر اساس میانگین موزون محاسبه می‌شوند. رویدادهای واریز و برداشت از سود سرمایه‌گذاری جدا هستند. برای معاملات، قیمت و تعداد را وارد کن؛ مبلغ نهایی و کارمزد به‌صورت خودکار محاسبه می‌شود.</p></div>
+<div class="card"><h3>دفتر معاملات</h3><div class="tablewrap"><table><thead><tr><th>تاریخ</th><th>نوع</th><th>دارایی</th><th>تعداد</th><th>قیمت</th><th>کارمزد</th><th>مبلغ</th><th>عملیات</th></tr></thead><tbody id="tradeRows"></tbody></table></div></div>
+</section>
+<section id="history" class="page">
+<div class="row"><h2>تاریخچه پورتفو</h2><button onclick="takeSnapshot()">ثبت وضعیت اکنون</button></div>
+<div class="card"><p class="hint">هر بار ذخیره قیمت یا ثبت معامله می‌توانی یک عکس از وضعیت پورتفو ثبت کنی. ثبت روزانه نیز از همین دکمه انجام می‌شود.</p><div class="tablewrap"><table><thead><tr><th>تاریخ و ساعت</th><th>ارزش کل</th><th>تعداد دارایی</th><th>جزئیات</th></tr></thead><tbody id="snapshotRows"></tbody></table></div></div>
+</section>
+<section id="backup" class="page">
+<h2>پشتیبان‌گیری و بازیابی</h2><div class="card"><h3>خروجی اطلاعات</h3><p class="hint">تمام دسته‌بندی‌ها، دارایی‌ها، معاملات، وزن‌های هدف و تاریخچه در یک فایل JSON ذخیره می‌شوند.</p><button onclick="exportData()">دانلود فایل پشتیبان</button></div>
+<div class="card"><h3>بازیابی اطلاعات</h3><label>انتخاب فایل پشتیبان JSON</label><input type="file" id="importFile" accept=".json,application/json"><div class="actions"><button class="secondary" onclick="importData()">بازیابی فایل انتخاب‌شده</button></div><p class="hint">بازیابی، اطلاعات فعلی را با اطلاعات فایل جایگزین می‌کند. قبل از بازیابی، از وضعیت فعلی خروجی بگیر.</p></div>
+</section>
+<section id="settings" class="page">
+<h2>تنظیمات و دسته‌بندی‌ها</h2><div class="card"><h3>مدیریت گروه‌های دارایی</h3><form id="catForm"><div class="fields"><div><label>نام گروه جدید</label><input id="catName" required placeholder="مثلاً فلزات گران‌بها"></div><div><label>وزن هدف گروه (%)</label><input id="catTarget" type="number" min="0" max="100" step="0.01" value="0"></div></div><div class="actions"><button>افزودن گروه</button></div></form><div id="catRows"></div></div>
+<div class="card"><h3>اطلاعات سیستم</h3><p class="hint">نسخه ۱ · تومان · محاسبات محلی · بدون اتصال قیمت آنلاین</p><button class="danger" onclick="clearAll()">حذف تمام اطلاعات برنامه</button></div>
+</section>
+</div><div id="toast"></div>
+<script>
+const DB='portfolio_pro_v1', STORE='state';
+let state={categories:[{id:'stocks',name:'سهام',target:0},{id:'gold',name:'طلا',target:0},{id:'silver',name:'نقره',target:0},{id:'saffron',name:'زعفران',target:0},{id:'commodity',name:'صندوق کالایی',target:0},{id:'cash',name:'نقدینگی',target:0}],assets:[],trades:[],snapshots:[]};
+const $=id=>document.getElementById(id), num=v=>Number(v)||0, fmt=v=>Math.round(num(v)).toLocaleString('fa-IR'), pct=v=>(num(v)).toLocaleString('fa-IR',{maximumFractionDigits:2})+'٪', uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function load(){try{let db=await openDB(),tx=db.transaction(STORE,'readonly'),r=tx.objectStore(STORE).get('main');r.onsuccess=()=>{if(r.result)state=r.result;render()};r.onerror=()=>render()}catch(e){toast('ذخیره‌سازی در دسترس نیست؛ مرورگر را بررسی کن.');render()}}
+async function save(){try{let db=await openDB(),tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(state,'main');tx.oncomplete=()=>$('saveState').textContent='ذخیره شد · '+new Date().toLocaleTimeString('fa-IR');}catch(e){toast('خطا در ذخیره اطلاعات')}}
+function assetValue(a){return a.kind==='cash'?num(a.qty):num(a.qty)*num(a.price)}
+function costValue(a){return num(a.qty)*num(a.avg)}
+function total(){return state.assets.reduce((s,a)=>s+assetValue(a),0)}
+function weight(v){return total()?v/total()*100:0}
+function categoryById(id){return state.categories.find(c=>c.id===id)}
+function effectiveTarget(a){let c=categoryById(a.category);return c?num(c.target)*num(a.target)/100:num(a.target)}
+function render(){renderSelects();renderDashboard();renderAssets();renderTargets();renderTrades();renderHistory();renderCategories()}
+function renderSelects(){ $('aCategory').innerHTML=state.categories.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');$('tAsset').innerHTML='<option value="">انتخاب دارایی</option>'+state.assets.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderDashboard(){let tv=total(),cost=state.assets.reduce((s,a)=>s+costValue(a),0),u=tv-cost, cash=state.assets.filter(a=>a.kind==='cash'||(categoryById(a.category)||{}).name==='نقدینگی').reduce((s,a)=>s+assetValue(a),0);
+$('totalValue').textContent=fmt(tv);$('totalCost').textContent=fmt(cost);$('unrealized').textContent=(u>=0?'+':'')+fmt(u);$('unrealized').className=u>=0?'positive':'negative';$('unrealizedPct').textContent=pct(cost?u/cost*100:0);$('cashValue').textContent=fmt(cash);
+$('allocation').innerHTML=state.categories.map(c=>{let v=state.assets.filter(a=>a.category===c.id).reduce((s,a)=>s+assetValue(a),0),p=weight(v);return `<div style="margin:12px 0"><div class="row"><span>${esc(c.name)}</span><b>${pct(p)} · ${fmt(v)}</b></div><div class="bar"><span style="width:${Math.min(100,p)}%"></span></div></div>`}).join('')||'<div class="empty">گروهی تعریف نشده است.</div>';
+let alerts=[];state.categories.forEach(c=>{let p=weight(state.assets.filter(a=>a.category===c.id).reduce((s,a)=>s+assetValue(a),0)),d=p-num(c.target);if(Math.abs(d)>2)alerts.push(`${c.name}: ${d>0?'بالاتر':'پایین‌تر'} از هدف به میزان ${pct(Math.abs(d))}`)});
+$('alerts').innerHTML=alerts.length?alerts.map(x=>`<p class="warn">• ${esc(x)}</p>`).join(''):'انحراف بیش از ۲ واحد درصدی در گروه‌ها مشاهده نشد.';
+let last=state.snapshots.at(-1);$('lastSnapshot').textContent=last?`${last.date} · ارزش ثبت‌شده: ${fmt(last.total)} تومان`:'هنوز تصویری از وضعیت پورتفو ثبت نشده است.'}
+function renderAssets(){$('assetRows').innerHTML=state.assets.map(a=>`<tr><td><b>${esc(a.name)}</b><br><small>${esc(a.symbol||'')}</small></td><td>${esc((categoryById(a.category)||{}).name||'—')}</td><td>${fmt(a.qty)}</td><td>${fmt(a.price)}</td><td>${fmt(assetValue(a))}</td><td>${pct(weight(assetValue(a)))}</td><td>${pct(a.target)}</td><td><button class="secondary" onclick="editAsset('${a.id}')">ویرایش</button> <button class="danger" onclick="deleteAsset('${a.id}')">حذف</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">هنوز دارایی ثبت نشده است.</td></tr>'}
+function renderTargets(){ $('categoryTargets').innerHTML=state.categories.map(c=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>${esc(c.name)}</span><span><input style="width:100px" type="number" min="0" max="100" step=".01" value="${c.target}" onchange="setCatTarget('${c.id}',this.value)"> ٪</span></div>`).join('');$('targetRows').innerHTML=state.assets.map(a=>{let actual=weight(assetValue(a)),target=effectiveTarget(a),diff=actual-target,amount=total()*target/100-assetValue(a);return `<tr><td>${esc(a.name)}</td><td>${esc((categoryById(a.category)||{}).name||'')}</td><td>${pct(actual)}</td><td>${pct(target)}</td><td class="${diff>0?'warn':diff<0?'negative':''}">${diff>0?'+':''}${pct(diff)}</td><td>${fmt(amount)}</td></tr>`}).join('')||'<tr><td colspan="6" class="empty">دارایی ثبت نشده است.</td></tr>'}
+function renderTrades(){$('tradeRows').innerHTML=[...state.trades].reverse().map(t=>`<tr><td>${esc(t.date)}</td><td>${({buy:'خرید',sell:'فروش',deposit:'واریز',withdraw:'برداشت',fee:'هزینه'})[t.type]}</td><td>${esc((state.assets.find(a=>a.id===t.asset)||{}).name||'—')}</td><td>${fmt(t.qty)}</td><td>${fmt(t.price)}</td><td>${fmt(t.fee)}</td><td>${fmt(t.amount)}</td><td><button class="danger" onclick="deleteTrade('${t.id}')">حذف</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">معامله‌ای ثبت نشده است.</td></tr>'}
+function renderHistory(){$('snapshotRows').innerHTML=[...state.snapshots].reverse().map((s,i)=>`<tr><td>${esc(s.date)}</td><td>${fmt(s.total)}</td><td>${s.count}</td><td><button class="secondary" onclick="showSnapshot('${s.id}')">مشاهده</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">تاریخچه خالی است.</td></tr>'}
+function renderCategories(){$('catRows').innerHTML=state.categories.map(c=>`<div class="row" style="padding:8px;border-bottom:1px solid var(--line)"><span>${esc(c.name)} · هدف ${pct(c.target)}</span><button class="danger" onclick="deleteCategory('${c.id}')">حذف گروه</button></div>`).join('')}
+function newAsset(){resetAssetForm();$('aName').focus()}
+function resetAssetForm(){$('assetForm').reset();$('assetId').value='';$('assetFormTitle').textContent='ثبت دارایی جدید';$('aQty').value=0;$('aAvg').value=0;$('aPrice').value=0;$('aTarget').value=0}
+function editAsset(id){let a=state.assets.find(x=>x.id===id);if(!a)return;$('assetId').value=a.id;$('aName').value=a.name;$('aSymbol').value=a.symbol||'';$('aCategory').value=a.category;$('aQty').value=a.qty;$('aAvg').value=a.avg;$('aPrice').value=a.price;$('aTarget').value=a.target;$('aKind').value=a.kind;$('aNote').value=a.note||'';$('assetFormTitle').textContent='ویرایش دارایی';window.scrollTo({top:0,behavior:'smooth'})}
+$('assetForm').onsubmit=async e=>{e.preventDefault();let id=$('assetId').value||uid(),old=state.assets.find(a=>a.id===id);let a={id,name:$('aName').value.trim(),symbol:$('aSymbol').value.trim(),category:$('aCategory').value,qty:num($('aQty').value),avg:num($('aAvg').value),price:num($('aPrice').value),target:num($('aTarget').value),kind:$('aKind').value,note:$('aNote').value};if(old)Object.assign(old,a);else state.assets.push(a);await save();render();resetAssetForm();toast('دارایی ذخیره شد')};
+function deleteAsset(id){if(!confirm('دارایی حذف شود؟ تاریخچه معاملات آن باقی می‌ماند.'))return;state.assets=state.assets.filter(a=>a.id!==id);save();render()}
+function setCatTarget(id,v){let c=categoryById(id);if(c){c.target=num(v);save();render()}}
+$('catForm').onsubmit=e=>{e.preventDefault();let name=$('catName').value.trim();if(state.categories.some(c=>c.name===name)){toast('این گروه از قبل وجود دارد');return}state.categories.push({id:uid(),name,target:num($('catTarget').value)});$('catForm').reset();save();render();toast('گروه اضافه شد')};
+function deleteCategory(id){if(state.assets.some(a=>a.category===id)){toast('ابتدا دارایی‌های این گروه را منتقل کن');return}if(!confirm('گروه حذف شود؟'))return;state.categories=state.categories.filter(c=>c.id!==id);save();render()}
+$('tradeForm').onsubmit=e=>{e.preventDefault();let type=$('tType').value,asset=state.assets.find(a=>a.id===$('tAsset').value),qty=num($('tQty').value),price=num($('tPrice').value),fee=num($('tFee').value),amount=num($('tAmount').value);if(['buy','sell'].includes(type)&&(!asset||qty<=0||price<=0)){toast('برای خرید و فروش، دارایی، تعداد و قیمت لازم است');return}if(type==='sell'&&qty>asset.qty){toast('تعداد فروش بیشتر از موجودی است');return}
+if(type==='buy'){let oldCost=asset.qty*asset.avg;asset.avg=(oldCost+qty*price+fee)/(asset.qty+qty);asset.qty+=qty;asset.price=price;amount=qty*price+fee}
+if(type==='sell'){let proceeds=qty*price-fee;asset.qty-=qty;amount=proceeds;asset.price=price}
+state.trades.push({id:uid(),type,asset:asset?.id||'',date:$('tDate').value,qty,price,fee,amount,note:$('tNote').value});save();render();$('tradeForm').reset();$('tDate').value=new Date().toISOString().slice(0,10);toast('رویداد ثبت شد')};
+function deleteTrade(id){if(!confirm('این رویداد از دفتر حذف شود؟ توجه: موجودی دارایی به‌صورت خودکار معکوس نمی‌شود؛ پس از اصلاح، دارایی را بازبینی کن.'))return;state.trades=state.trades.filter(t=>t.id!==id);save();render()}
+function takeSnapshot(){let s={id:uid(),date:new Date().toLocaleString('fa-IR'),total:total(),count:state.assets.length,assets:state.assets.map(a=>({...a,value:assetValue(a),weight:weight(assetValue(a))}))};state.snapshots.push(s);save();render();toast('وضعیت پورتفو ثبت شد')}
+function showSnapshot(id){let s=state.snapshots.find(x=>x.id===id);if(s)alert(s.assets.map(a=>`${a.name}: ${fmt(a.value)} تومان · ${pct(a.weight)}`).join('\n'))}
+function exportData(){let blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString(),app:'Portfolio Pro',version:1},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='portfolio-pro-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('فایل پشتیبان آماده شد')}
+function importData(){let f=$('importFile').files[0];if(!f){toast('ابتدا فایل را انتخاب کن');return}let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.assets)||!Array.isArray(d.categories)||!Array.isArray(d.trades)||!Array.isArray(d.snapshots))throw 0;if(!confirm('اطلاعات فعلی با فایل انتخاب‌شده جایگزین شود؟'))return;state={categories:d.categories,assets:d.assets,trades:d.trades,snapshots:d.snapshots};save();render();toast('بازیابی انجام شد')}catch(e){toast('فایل پشتیبان معتبر نیست')}};r.readAsText(f)}
+function clearAll(){if(!confirm('تمام اطلاعات برنامه برای همیشه حذف شود؟ ابتدا از اطلاعات خروجی بگیر.'))return;state={categories:[],assets:[],trades:[],snapshots:[]};save();render();toast('اطلاعات پاک شد')}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.page).classList.add('active')});
+$('tDate').value=new Date().toISOString().slice(0,10);load();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
